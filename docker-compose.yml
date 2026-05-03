@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  credit-card-ml-api:
+    build: .
+    container_name: credit-card-ml-api
+    ports:
+      - "5000:5000"
+    environment:
+      MODEL_VERSION: v1
+      AB_TEST_MODE: "false"
+    volumes:
+      - ./logs:/app/logs
+
+  credit-card-ml-api-ab:
+    build: .
+    container_name: credit-card-ml-api-ab
+    ports:
+      - "5001:5000"
+    environment:
+      AB_TEST_MODE: "true"
+    volumes:
+      - ./logs:/app/logs
